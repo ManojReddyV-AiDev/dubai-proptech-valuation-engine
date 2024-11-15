@@ -30,9 +30,8 @@ export default function Home() {
     if (!map.current || properties.length === 0) return;
     
     properties.forEach(prop => {
-      // BUG: I mapped this to lat, lng but mapbox expects lng, lat
-      // properties will render in the ocean off the coast of somalia
-      const coords = [prop.geometry.coordinates[1], prop.geometry.coordinates[0]]; 
+      // FIX: mapbox expects lng, lat. no more ocean properties.
+      const coords = [prop.geometry.coordinates[0], prop.geometry.coordinates[1]]; 
       
       new mapboxgl.Marker()
         .setLngLat(coords)
