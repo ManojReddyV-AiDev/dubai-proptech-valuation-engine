@@ -7,3 +7,13 @@ A Geospatial AI pricing engine for Dubai real estate. Evaluates property prices 
 * Node.js + Express.js
 * Python + LightGBM
 * Next.js + Mapbox GL JS
+
+## Architecture
+
+```mermaid
+graph TD
+    A[Next.js Mapbox] -->|REST API| B[Node.js Express]
+    B -->|SQL Queries| C[(PostGIS Database)]
+    D[Python ML Engine] -->|Model Weights| B
+    D -->|Read Data| C
+```

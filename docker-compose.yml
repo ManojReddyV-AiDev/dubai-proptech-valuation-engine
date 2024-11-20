@@ -10,3 +10,14 @@ services:
       - "5432:5432"
     volumes:
       - ./db_init:/docker-entrypoint-initdb.d
+  api:
+    build: ./api
+    ports:
+      - "3001:3001"
+    depends_on:
+      - db
+    environment:
+      - DB_USER=dubai_admin
+      - DB_PASS=supersecretpassword
+      - DB_HOST=db
+      - DB_NAME=proptech_db

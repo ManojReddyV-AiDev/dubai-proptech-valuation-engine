@@ -5,18 +5,17 @@ const cors = require('cors');
 const app = express();
 app.use(cors());
 
-// TODO: move this to a .env file before someone pushes it to production and we get fired
+// FIXME: Using env vars now but still falling back to hardcoded strings locally. 
 const pool = new Pool({
-  user: 'dubai_admin',
-  host: 'localhost',
-  database: 'proptech_db',
-  password: 'supersecretpassword',
+  user: process.env.DB_USER || 'dubai_admin',
+  host: process.env.DB_HOST || 'localhost',
+  database: process.env.DB_NAME || 'proptech_db',
+  password: process.env.DB_PASS || 'supersecretpassword',
   port: 5432,
 });
 
 app.get('/api/properties', async (req, res) => {
   try {
-    // dummy query for now, need to wire up the actual postgis st_asgeojson later
     const result = await pool.query('SELECT id, price_aed, ST_X(location) as lng, ST_Y(location) as lat FROM properties LIMIT 100');
     
     const geojson = {
